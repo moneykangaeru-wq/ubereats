@@ -163,9 +163,16 @@ Independent promotional page. Not affiliated with or endorsed by Uber Technologi
     <button class="modal-close" onclick="document.getElementById('ageModal').classList.remove('show')">✕</button>
     <h3>Before you continue</h3>
     <p>Set your age to at least 18 years to get the Uber Eats Credit.</p>
-    <a class="modal-cta" href="https://giftclick.org/?offer_id=633&aff_id=201170" target="_blank">Start Now</a>
+    <a class="modal-cta" href="#" target="_blank">Start Now</a>
   </div>
 </div>
+
+<script>
+const baseUrl='https://giftclick.org/?offer_id=633&aff_id=201170';
+const source=new URLSearchParams(location.search).get('source');
+const destination=source?baseUrl+'&source='+encodeURIComponent(source):baseUrl;
+document.querySelectorAll('.modal-cta').forEach(a=>a.href=destination);
+</script>
 
 </body>
 </html>
