@@ -1,589 +1,171 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Uber Eats Voucher</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --green: #06C167;
-      --green-dark: #05a657;
-      --black: #000;
-      --off-black: #1a1a1a;
-      --grey: #f5f5f5;
-      --mid-grey: #e0e0e0;
-      --text-secondary: #555;
-    }
-
-    body {
-      font-family: 'Inter', Arial, sans-serif;
-      background: #fff;
-      color: var(--black);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* TOP BAR */
-    .top-bar {
-      width: 100%;
-      background: var(--black);
-      color: #fff;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 16px;
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 40;
-      letter-spacing: 0.01em;
-    }
-
-    .top-bar .dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      background: var(--green);
-      border-radius: 50%;
-      margin-right: 7px;
-      vertical-align: middle;
-      position: relative;
-      top: -1px;
-    }
-
-    /* PAGE LAYOUT */
-    .page {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 48px 16px 32px;
-      background: #fff;
-    }
-
-    /* HERO SECTION */
-    .hero {
-      width: 100%;
-      max-width: 480px;
-      text-align: center;
-      padding: 12px 0 10px;
-    }
-
-    .hero-image {
-      width: 60%;
-      max-width: 220px;
-      height: auto;
-      border-radius: 12px;
-      display: block;
-      margin: 0 auto 12px;
-    }
-
-    h1 {
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      color: var(--black);
-      margin-bottom: 6px;
-    }
-
-    h1 .amount {
-      color: var(--green);
-    }
-
-    .hero-sub {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.4;
-      max-width: 300px;
-      margin: 0 auto 12px;
-    }
-
-    /* CLAIM BUTTON */
-    .claim-button {
-      width: 100%;
-      max-width: 420px;
-      background: var(--green);
-      color: #000;
-      font-weight: 800;
-      font-size: 16px;
-      padding: 15px 24px;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: background 0.15s ease, transform 0.1s ease;
-      letter-spacing: -0.01em;
-    }
-
-    .claim-button:hover {
-      background: var(--green-dark);
-    }
-
-    .claim-button:active {
-      transform: scale(0.98);
-    }
-
-    .claim-button svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .cta-subtext {
-      font-size: 12px;
-      color: #888;
-      text-align: center;
-      margin-top: 10px;
-      margin-bottom: 4px;
-      max-width: 420px;
-      width: 100%;
-    }
-
-    /* STEPS SECTION */
-    .steps-section {
-      width: 100%;
-      max-width: 480px;
-      margin: 12px 0 12px;
-      background: var(--grey);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .steps-label {
-      font-size: 10px;
-      font-weight: 700;
-      color: #888;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 12px;
-    }
-
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .step {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .step-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--black);
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .step-content h3 {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--black);
-      line-height: 1.3;
-    }
-
-    .step-content p {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 1px;
-      line-height: 1.4;
-    }
-
-    /* TESTIMONIALS */
-    .testimonial-wrapper {
-      width: 100%;
-      max-width: 480px;
-      margin-top: 14px;
-      margin-bottom: 8px;
-    }
-
-    .testimonial-bar {
-      background: var(--black);
-      border-radius: 12px;
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .testimonial-bar.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .testimonial-icon {
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .testimonial-text {
-      font-size: 14px;
-      font-weight: 500;
-      color: #fff;
-      line-height: 1.4;
-    }
-
-    .testimonial-amount {
-      color: var(--green);
-      font-weight: 700;
-    }
-
-    /* FAQ */
-    .faq-section {
-      width: 100%;
-      max-width: 480px;
-      margin-top: 28px;
-    }
-
-    .faq-section h2 {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      margin-bottom: 14px;
-    }
-
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      border: 1.5px solid var(--mid-grey);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .faq-item {
-      background: #fff;
-    }
-
-    .faq-item + .faq-item {
-      border-top: 1.5px solid var(--mid-grey);
-    }
-
-    .faq-question {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 18px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      text-align: left;
-      font-family: 'Inter', Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--black);
-    }
-
-    .faq-icon {
-      font-size: 20px;
-      color: #aaa;
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
-      margin-left: 10px;
-      line-height: 1;
-    }
-
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-      color: var(--black);
-    }
-
-    .faq-answer {
-      display: none;
-      padding: 0 18px 15px;
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .faq-item.open .faq-answer {
-      display: block;
-    }
-
-    /* FOOTER */
-    .footer-note {
-      font-size: 11px;
-      color: #bbb;
-      text-align: center;
-      max-width: 420px;
-      margin-top: 28px;
-      line-height: 1.6;
-    }
-
-    /* POPUP */
-    .claim-popup-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.6);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-      padding: 0;
-    }
-
-    .claim-popup-overlay.open {
-      display: flex;
-    }
-
-    .claim-popup {
-      background: #fff;
-      border-radius: 20px 20px 0 0;
-      padding: 28px 24px 36px;
-      width: 100%;
-      max-width: 480px;
-      text-align: center;
-    }
-
-    .popup-handle {
-      width: 40px;
-      height: 4px;
-      background: #e0e0e0;
-      border-radius: 999px;
-      margin: 0 auto 20px;
-    }
-
-    .claim-popup-emoji {
-      font-size: 40px;
-      margin-bottom: 10px;
-    }
-
-    .claim-popup-text {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--black);
-      margin-bottom: 6px;
-      letter-spacing: -0.01em;
-      line-height: 1.25;
-    }
-
-    .claim-popup-sub {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 22px;
-      line-height: 1.5;
-    }
-
-    .claim-popup-button {
-      width: 100%;
-      background: var(--green);
-      color: #000;
-      font-weight: 800;
-      font-size: 16px;
-      padding: 17px 24px;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
-      font-family: 'Inter', Arial, sans-serif;
-      transition: background 0.15s ease;
-    }
-
-    .claim-popup-button:hover {
-      background: var(--green-dark);
-    }
-
-    @media (min-width: 480px) {
-      h1 { font-size: 44px; }
-      .claim-popup-overlay { align-items: center; padding: 16px; }
-      .claim-popup { border-radius: 20px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uber Eats Credit Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--green:#06c167;--ink:#111;--bg:#f1f2f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:760px;margin:auto;padding:12px 12px 32px}
+.panel{background:#fff;border-radius:34px;padding:24px 26px;margin-bottom:20px;box-shadow:0 6px 22px #00000005}
+.center{text-align:center}
+.brand{font-size:22px;font-weight:900;letter-spacing:-1px;margin:0 0 7px}
+.brand span{color:var(--green)}
+h1{font-size:clamp(28px,5.4vw,45px);line-height:1.08;letter-spacing:-1.3px;margin:0 0 10px;font-weight:900}
+h2{font-size:clamp(27px,5vw,40px);letter-spacing:-1px;margin:0 0 18px;font-weight:800}
+.lead{font-size:clamp(15px,3vw,23px);line-height:1.4;color:#666;margin:0 auto 16px;max-width:600px}
+.hero-image{display:block;width:100%;max-width:510px;max-height:220px;object-fit:contain;border-radius:18px;margin:0 auto 16px}
+.cta{display:block;width:100%;border:0;border-radius:999px;background:var(--green);color:#07180e;font:800 clamp(19px,4vw,26px) Inter,Arial,sans-serif;padding:17px 18px;text-decoration:none;text-align:center;cursor:pointer}
+.cta:hover{background:#04a958}
+.social{font-size:18px;font-weight:800;margin:13px 0 2px}
+.small-note{font-size:14px;color:#777;margin:0 0 17px}
+.progress{border:1.5px solid #dedede;border-radius:25px;padding:18px;text-align:left}
+.progress-head{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-bottom:12px}
+.progress-head span{color:#079d53}
+.track{height:13px;border-radius:20px;background:#e8e8e8;overflow:hidden;margin-bottom:15px}
+.track i{display:block;width:20%;height:100%;background:linear-gradient(90deg,#e58bb0,#4dc7be);border-radius:20px}
+.pill{border:1px solid #d8d8d8;border-radius:30px;text-align:center;padding:12px 10px;font-weight:700;margin-top:10px}
+.pill.tint{background:#eaf8f0;color:#078c4a}
+.dark{background:#090909;color:white}
+.dark h2{text-align:center;margin-bottom:26px}
+.step{display:flex;align-items:center;gap:18px;border-radius:22px;padding:20px;margin:14px 0;background:#fa6366;font-size:clamp(16px,3.4vw,22px);font-weight:500}
+.step:nth-of-type(2){background:#47bdb7}
+.step:nth-of-type(3){background:#ffad26}
+.step:nth-of-type(4){background:#7658bf}
+.num{width:45px;height:45px;border-radius:50%;background:white;color:#333;display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.eyebrow{font-weight:800;font-size:17px}
+.muted{color:#777;line-height:1.45}
+.category{padding:15px;border:1.5px solid #8e9bd1;background:#f0f0fa;color:#6779b8;text-align:center;border-radius:12px;font-weight:750;font-size:19px;margin-top:12px}
+.category:nth-of-type(2){border-color:#df9b99;background:#fff0eb;color:#d76363}
+.category:nth-of-type(3){border-color:#e48ab5;background:#fbeef5;color:#ca4984}
+.category:nth-of-type(4){border-color:#7bbbd0;background:#eef8ff;color:#3297b8}
+.category:nth-of-type(5){border-color:#7bb6a8;background:#eff8f6;color:#299488}
+.tier{display:flex;justify-content:space-between;gap:12px;border-radius:40px;padding:19px 24px;margin:14px 0;background:#eee6dc;color:#62552d;font-size:20px}
+.tier:nth-of-type(2){background:#3478d8;color:white}
+.tier:nth-of-type(3){background:#50a35a;color:white}
+.faq details{border-top:1px solid #ddd;padding:20px 2px}
+.faq summary{cursor:pointer;font-size:18px;font-weight:750;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary:after{content:'⌄'}
+.faq details[open] summary:after{content:'⌃'}
+.faq details p{color:#666;line-height:1.6;margin-bottom:0}
+.footer{text-align:center;color:#888;font-size:13px;line-height:1.6;padding:4px 20px}
+.bottom-cta{margin-top:22px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal-box{background:#fff;border-radius:28px;padding:38px 28px 28px;max-width:380px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);position:relative}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1.5px solid #ccc;background:#f5f5f5;font-size:16px;cursor:pointer;display:grid;place-items:center;color:#444;line-height:1}
+.modal-close:hover{background:#eee}
+.modal-box h3{font-size:22px;font-weight:800;margin:0 0 14px;letter-spacing:-0.5px;color:#111}
+.modal-box p{color:#555;font-size:16px;line-height:1.5;margin:0 0 24px}
+.modal-cta{display:block;width:100%;border:0;border-radius:999px;background:#3478d8;color:#fff;font:800 18px Inter,Arial,sans-serif;padding:16px;text-decoration:none;text-align:center;cursor:pointer}
+.modal-cta:hover{background:#2860b8}
+@media(max-width:480px){
+.wrap{padding:8px 8px 24px}
+.panel{padding:18px 16px;border-radius:27px;margin-bottom:14px}
+.brand{font-size:19px;margin-bottom:6px}
+h1{font-size:30px;margin-bottom:8px}
+.lead{font-size:15px;margin-bottom:12px}
+.hero-image{max-height:175px;margin-bottom:12px}
+.cta{padding:14px}
+.social{font-size:15px;margin:10px 0 2px}
+.small-note{font-size:12px;margin-bottom:12px}
+.progress{padding:13px}
+.progress-head{font-size:15px;margin-bottom:9px}
+.track{height:10px;margin-bottom:11px}
+.pill{padding:10px 7px;font-size:13px;margin-top:8px}
+.step{padding:16px 12px;gap:12px}
+.num{height:38px;width:38px}
+.category{font-size:16px}
+.faq summary{font-size:16px}
+.tier{font-size:16px;padding:16px}
+}
+</style>
 </head>
 <body>
+<main class="wrap">
+<section class="panel center">
+<div class="brand">UBER <span>EATS</span></div>
+<h1>Uber Eats Credit Quiz</h1>
+<p class="lead">Get paid £750 in Uber Eats Credit for finishing 5+ deals in the quiz</p>
+<img class="hero-image" src="apple.png" alt="Uber Eats promotional voucher">
+<button class="cta" onclick="document.getElementById('ageModal').classList.add('show')">Start Now</button>
+<p class="social">30,000+ Participants This Week</p>
+<p class="small-note">Secure · No payment required</p>
+<div class="progress">
+<div class="progress-head"><b>Quiz Progress</b><span>0 of 5</span></div>
+<div class="track"><i></i></div>
+<div class="pill">Finish 5 Deals to finish the Quiz</div>
+<div class="pill tint">Get £30 for each finished deal</div>
+</div>
+</section>
 
-  <!-- POPUP -->
-  <div class="claim-popup-overlay" id="claimPopup">
-    <div class="claim-popup">
-      <div class="popup-handle"></div>
-      <div class="claim-popup-emoji">🍔</div>
-      <p class="claim-popup-text">Almost there</p>
-      <p class="claim-popup-sub">Confirm you're 18 or over to unlock your Uber Eats Credit.</p>
-      <button class="claim-popup-button" id="popupClaimButton">Confirm &amp; Claim</button>
-    </div>
+<section class="panel dark">
+<h2>How it works</h2>
+<div class="step"><span class="num">1</span><span>Click "Start Now"</span></div>
+<div class="step"><span class="num">2</span><span>Enter Email &amp; Basic Information</span></div>
+<div class="step"><span class="num">3</span><span>Complete 5+ Uber Eats Partnered Deals</span></div>
+<div class="step"><span class="num">4</span><span>Complete more deals to earn higher reward</span></div>
+</section>
+
+<section class="panel">
+<div class="eyebrow">Deals You'll See</div>
+<h2 style="margin-top:10px;margin-bottom:8px">Choose offers that fit you</h2>
+<p class="muted" style="font-size:18px;margin:0 0 25px">Pick a category and complete qualifying deals.</p>
+<div class="category">Mobile Gaming Apps</div>
+<div class="category">Subscriptions</div>
+<div class="category">Free Trials</div>
+<div class="category">Shopping Deals</div>
+<div class="category">Financial Services</div>
+</section>
+
+<section class="panel">
+<h2 class="center">Payout Tiers</h2>
+<div class="tier"><span>5 Finished Deals</span><b>£150</b></div>
+<div class="tier"><span>10 Finished Deals</span><b>£300</b></div>
+<div class="tier"><span>25 Finished Deals</span><b>£750</b></div>
+</section>
+
+<section class="panel">
+<h2 class="center">Quick answers</h2>
+<p class="muted center" style="font-size:18px;margin-top:-6px;margin-bottom:24px">Read this before you continue.</p>
+<div class="faq">
+<details>
+<summary>What are deals?</summary>
+<p>Deals are sponsored activities such as free trials, app downloads, subscriptions or surveys. Some may require purchases or recurring payments.</p>
+</details>
+<details>
+<summary>How long do the deals take?</summary>
+<p>It depends on the offer. Some can take minutes, while others require additional steps or verification.</p>
+</details>
+<details>
+<summary>How many deals do I have to do?</summary>
+<p>Review the partner's current eligibility terms for the required number of deals and reward tiers.</p>
+</details>
+<details>
+<summary>When will I receive my Uber Eats Credit?</summary>
+<p>Rewards, if eligible, are subject to the partner's verification and fulfilment terms.</p>
+</details>
+</div>
+<button class="cta bottom-cta" onclick="document.getElementById('ageModal').classList.add('show')">Start Now</button>
+<p class="social center">30,000+ Participants This Week</p>
+</section>
+
+<footer class="footer">
+Independent promotional page. Not affiliated with or endorsed by Uber Technologies, Inc. Uber Eats is a trademark of its respective owner. Verify all terms on the partner website.
+</footer>
+</main>
+
+<div class="modal-overlay" id="ageModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('ageModal').classList.remove('show')">✕</button>
+    <h3>Before you continue</h3>
+    <p>Set your age to at least 18 years to get the Apple Cash.</p>
+    <a class="modal-cta" href="https://giftclick.org/?offer_id=633&aff_id=201170" target="_blank">Start Now</a>
   </div>
-
-  <!-- TOP BAR -->
-  <div class="top-bar">
-    <span class="dot"></span>11,473 people claimed this week in the UK
-  </div>
-
-  <main class="page">
-
-    <!-- HERO -->
-    <div class="hero">
-      <img src="apple.png" alt="" class="hero-image" />
-
-      <h1>Get <span class="amount">£750</span> in Uber Eats Credit</h1>
-      <p class="hero-sub">Available to UK residents. Complete a few partner offers and the Credit is yours.</p>
-    </div>
-
-    <!-- STEPS -->
-    <section class="steps-section">
-      <p class="steps-label">How it works</p>
-      <div class="steps">
-        <div class="step">
-          <div class="step-dot">1</div>
-          <div class="step-content">
-            <h3>Enter your details</h3>
-            <p>Your email and basic info to register your spot.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-dot">2</div>
-          <div class="step-content">
-            <h3>Complete 3–5 partner offers</h3>
-            <p>Quick sponsored activities from partner brands. Takes a few minutes.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-dot">3</div>
-          <div class="step-content">
-            <h3>Receive your Uber Eats Credit</h3>
-            <p>Once verified, Credit is added to your account.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <button class="claim-button" id="claimButton" style="margin-top:12px;">
-      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M10 1.667A8.333 8.333 0 1018.333 10 8.343 8.343 0 0010 1.667zm0 15A6.667 6.667 0 1116.667 10 6.675 6.675 0 0110 16.667z" fill="#000"/>
-        <path d="M13.09 7.744L8.333 12.5 6.91 11.078a.833.833 0 10-1.179 1.178l2.012 2.012a.833.833 0 001.179 0l5.345-5.345a.834.834 0 00-1.179-1.179z" fill="#000"/>
-      </svg>
-      Claim Your Credit
-    </button>
-    <p class="cta-subtext">Free to join · No subscription required</p>
-
-    <!-- ROTATING TESTIMONIALS -->
-    <div class="testimonial-wrapper">
-      <div class="testimonial-bar" id="testimonialBar">
-        <span class="testimonial-icon">🔔</span>
-        <p class="testimonial-text" id="testimonialText"></p>
-      </div>
-    </div>
-
-    <!-- FAQ -->
-    <section class="faq-section">
-      <h2>Common questions</h2>
-      <div class="faq-list">
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>What are partner offers?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <p class="faq-answer">Partner offers are sponsored activities from brands — things like free trials, app downloads, or short surveys. They're how the Credit is funded.</p>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>How many offers do I need to complete?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <p class="faq-answer">Between 3 and 5. The more you complete, the higher your Credit value — up to £749.</p>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>When do I receive my Credits?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <p class="faq-answer">Once your offers are verified, Credit is processed and applied to your Uber Eats account.</p>
-        </div>
-
-      </div>
-    </section>
-
-    <p class="footer-note">This promotion is independently operated and not affiliated with Uber Technologies, Inc. Participation subject to terms.</p>
-
-  </main>
-
-  <script>
-    // ---- Affiliate URL (UPDATE with actual Uber Eats offer ID) ----
-    const baseUrl = "https://linkthem.net/?offer_id=633&aff_id=201170";
-
-    // ---- Popup logic ----
-    const claimPopup = document.getElementById("claimPopup");
-
-    document.getElementById("claimButton").addEventListener("click", function () {
-      claimPopup.classList.add("open");
-    });
-
-    document.getElementById("popupClaimButton").addEventListener("click", function () {
-      const params = new URLSearchParams(window.location.search);
-      const sourceValue = params.get("source");
-      const finalUrl = sourceValue
-        ? `${baseUrl}&source=${encodeURIComponent(sourceValue)}`
-        : baseUrl;
-      window.location.href = finalUrl;
-    });
-
-    // Close popup on overlay click
-    claimPopup.addEventListener("click", function (e) {
-      if (e.target === claimPopup) claimPopup.classList.remove("open");
-    });
-
-    // ---- FAQ accordion ----
-    document.querySelectorAll(".faq-item").forEach(function (item) {
-      item.querySelector(".faq-question").addEventListener("click", function () {
-        item.classList.toggle("open");
-      });
-    });
-
-    // ---- Rotating testimonials ----
-    const notifications = [
-      `Priya claimed <span class="testimonial-amount">£749</span> after completing 5 offers`,
-      `James got <span class="testimonial-amount">£503</span> for doing 3 offers`,
-      `Sophie received <span class="testimonial-amount">£647</span> for 4 offers`,
-      `Mohammed claimed <span class="testimonial-amount">£749</span> after 5 offers`,
-      `Chloe got <span class="testimonial-amount">£501</span> for completing 3 offers`,
-      `Ryan received <span class="testimonial-amount">£653</span> for 4 offers`,
-      `Amara claimed <span class="testimonial-amount">£749</span> after completing 5 offers`,
-      `Tom got <span class="testimonial-amount">£497</span> for doing 3 offers`,
-      `Isabelle received <span class="testimonial-amount">£651</span> for 4 offers`,
-      `Liam claimed <span class="testimonial-amount">£749</span> after 5 offers`,
-    ];
-
-    const bar = document.getElementById("testimonialBar");
-    const text = document.getElementById("testimonialText");
-    let idx = 0;
-
-    text.innerHTML = notifications[idx];
-    setTimeout(function () { bar.classList.add("visible"); }, 1500);
-
-    setInterval(function () {
-      bar.classList.remove("visible");
-      setTimeout(function () {
-        idx = (idx + 1) % notifications.length;
-        text.innerHTML = notifications[idx];
-        bar.classList.add("visible");
-      }, 350);
-    }, 8000);
-  </script>
+</div>
 
 </body>
 </html>
