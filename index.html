@@ -95,13 +95,12 @@ h1{font-size:30px;margin-bottom:8px}
 <p class="social">30,000+ Participants This Week</p>
 <p class="small-note">Secure · No payment required</p>
 <div class="progress">
-<div class="progress-head"><b>Quiz Progress</b><span>1 of 5</span></div>
+<div class="progress-head"><b>Quiz Progress</b><span>0 of 5</span></div>
 <div class="track"><i></i></div>
 <div class="pill">Finish 5 Deals to finish the Quiz</div>
 <div class="pill tint">Get £30 for each finished deal</div>
 </div>
 </section>
-
 <section class="panel dark">
 <h2>How it works</h2>
 <div class="step"><span class="num">1</span><span>Click "Start Now"</span></div>
@@ -109,7 +108,6 @@ h1{font-size:30px;margin-bottom:8px}
 <div class="step"><span class="num">3</span><span>Complete 5+ Uber Eats Partnered Deals</span></div>
 <div class="step"><span class="num">4</span><span>Complete more deals to earn higher reward</span></div>
 </section>
-
 <section class="panel">
 <div class="eyebrow">Deals You'll See</div>
 <h2 style="margin-top:10px;margin-bottom:8px">Choose offers that fit you</h2>
@@ -120,14 +118,12 @@ h1{font-size:30px;margin-bottom:8px}
 <div class="category">Shopping Deals</div>
 <div class="category">Financial Services</div>
 </section>
-
 <section class="panel">
 <h2 class="center">Payout Tiers</h2>
 <div class="tier"><span>5 Finished Deals</span><b>£150</b></div>
 <div class="tier"><span>10 Finished Deals</span><b>£300</b></div>
 <div class="tier"><span>25 Finished Deals</span><b>£750</b></div>
 </section>
-
 <section class="panel">
 <h2 class="center">Quick answers</h2>
 <p class="muted center" style="font-size:18px;margin-top:-6px;margin-bottom:24px">Read this before you continue.</p>
@@ -152,12 +148,10 @@ h1{font-size:30px;margin-bottom:8px}
 <button class="cta bottom-cta" onclick="document.getElementById('ageModal').classList.add('show')">Start Now</button>
 <p class="social center">30,000+ Participants This Week</p>
 </section>
-
 <footer class="footer">
 Independent promotional page. Not affiliated with or endorsed by Uber Technologies, Inc. Uber Eats is a trademark of its respective owner. Verify all terms on the partner website.
 </footer>
 </main>
-
 <div class="modal-overlay" id="ageModal">
   <div class="modal-box">
     <button class="modal-close" onclick="document.getElementById('ageModal').classList.remove('show')">✕</button>
@@ -166,13 +160,11 @@ Independent promotional page. Not affiliated with or endorsed by Uber Technologi
     <a class="modal-cta" href="#" target="_blank">Start Now</a>
   </div>
 </div>
-
 <script>
-const baseUrl='https://giftclick.org/?offer_id=633&aff_id=201170';
+const baseUrl='https://giftclick.org/?offer_id=1999&aff_id=201170';
 const source=new URLSearchParams(location.search).get('source');
 const destination=source?baseUrl+'&source='+encodeURIComponent(source):baseUrl;
 document.querySelectorAll('.modal-cta').forEach(a=>a.href=destination);
 </script>
-
 </body>
 </html>
