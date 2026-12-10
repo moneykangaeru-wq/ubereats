@@ -3,59 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Uber Eats Credit Quiz</title>
+<title>Uber Eats Xmas Credit Quiz</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--green:#06c167;--ink:#111;--bg:#f1f2f4}
+:root{--green:#06c167;--ink:#111;--red:#c8102e;--pine:#0b3d2b;--gold:#f5b942}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}
-.wrap{max-width:760px;margin:auto;padding:12px 12px 32px}
-.panel{background:#fff;border-radius:34px;padding:24px 26px;margin-bottom:20px;box-shadow:0 6px 22px #00000005}
+body{margin:0;background:linear-gradient(180deg,#c8102e 0,#8f0e24 35%,#0b3d2b 100%);font-family:Inter,Arial,sans-serif;color:var(--ink);min-height:100vh}
+body:before{content:'';position:fixed;top:0;left:0;right:0;height:9px;background:repeating-linear-gradient(45deg,#fff 0 10px,#c8102e 10px 20px);z-index:5}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.85;animation:fall linear infinite;text-shadow:0 0 4px rgba(0,0,0,.25)}
+@keyframes fall{to{transform:translateY(108vh) translateX(30px)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+.wrap{max-width:760px;margin:auto;padding:20px 12px 32px;position:relative;z-index:3}
+.panel{background:#fff;border-radius:34px;padding:24px 26px;margin-bottom:20px;box-shadow:0 8px 26px rgba(0,0,0,.28)}
 .center{text-align:center}
+.lights{display:flex;justify-content:space-between;margin:-6px 4px 12px}
+.lights span{width:12px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#c8102e;box-shadow:0 0 10px 2px rgba(200,16,46,.55);animation:twinkle 1.6s ease-in-out infinite}
+.lights span:nth-child(4n+2){background:#06c167;box-shadow:0 0 10px 2px rgba(6,193,103,.55);animation-delay:.4s}
+.lights span:nth-child(4n+3){background:#f5b942;box-shadow:0 0 10px 2px rgba(245,185,66,.6);animation-delay:.8s}
+.lights span:nth-child(4n){background:#3b9ae8;box-shadow:0 0 10px 2px rgba(59,154,232,.55);animation-delay:1.2s}
+@keyframes twinkle{50%{opacity:.35}}
 .brand{font-size:22px;font-weight:900;letter-spacing:-1px;margin:0 0 7px}
 .brand span{color:var(--green)}
+.ribbon{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:6px 14px;margin:0 0 12px}
 h1{font-size:clamp(28px,5.4vw,45px);line-height:1.08;letter-spacing:-1.3px;margin:0 0 10px;font-weight:900}
+h1 em{font-style:normal;color:var(--red)}
 h2{font-size:clamp(27px,5vw,40px);letter-spacing:-1px;margin:0 0 18px;font-weight:800}
 .lead{font-size:clamp(15px,3vw,23px);line-height:1.4;color:#666;margin:0 auto 16px;max-width:600px}
 .hero-image{display:block;width:100%;max-width:510px;max-height:220px;object-fit:contain;border-radius:18px;margin:0 auto 16px}
-.cta{display:block;width:100%;border:0;border-radius:999px;background:var(--green);color:#07180e;font:800 clamp(19px,4vw,26px) Inter,Arial,sans-serif;padding:17px 18px;text-decoration:none;text-align:center;cursor:pointer}
+.cta{display:block;width:100%;border:0;border-radius:999px;background:var(--green);color:#07180e;font:800 clamp(19px,4vw,26px) Inter,Arial,sans-serif;padding:17px 18px;text-decoration:none;text-align:center;cursor:pointer;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--red)}
 .cta:hover{background:#04a958}
-.social{font-size:18px;font-weight:800;margin:13px 0 2px}
+.social{font-size:18px;font-weight:800;margin:20px 0 2px}
 .small-note{font-size:14px;color:#777;margin:0 0 17px}
 .progress{border:1.5px solid #dedede;border-radius:25px;padding:18px;text-align:left}
 .progress-head{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-bottom:12px}
 .progress-head span{color:#079d53}
 .track{height:13px;border-radius:20px;background:#e8e8e8;overflow:hidden;margin-bottom:15px}
-.track i{display:block;width:20%;height:100%;background:linear-gradient(90deg,#e58bb0,#4dc7be);border-radius:20px}
+.track i{display:block;width:20%;height:100%;background:repeating-linear-gradient(45deg,#c8102e 0 10px,#fff 10px 20px);border-radius:20px}
 .pill{border:1px solid #d8d8d8;border-radius:30px;text-align:center;padding:12px 10px;font-weight:700;margin-top:10px}
 .pill.tint{background:#eaf8f0;color:#078c4a}
-.dark{background:#090909;color:white}
+.dark{background:var(--pine);color:white;border:3px dashed var(--gold)}
 .dark h2{text-align:center;margin-bottom:26px}
-.step{display:flex;align-items:center;gap:18px;border-radius:22px;padding:20px;margin:14px 0;background:#fa6366;font-size:clamp(16px,3.4vw,22px);font-weight:500}
-.step:nth-of-type(2){background:#47bdb7}
-.step:nth-of-type(3){background:#ffad26}
-.step:nth-of-type(4){background:#7658bf}
+.step{display:flex;align-items:center;gap:18px;border-radius:22px;padding:20px;margin:14px 0;background:#c8102e;font-size:clamp(16px,3.4vw,22px);font-weight:500}
+.step:nth-of-type(2){background:#1f8a4c}
+.step:nth-of-type(3){background:#f5b942;color:#3a2a00}
+.step:nth-of-type(4){background:#2b6cb0}
 .num{width:45px;height:45px;border-radius:50%;background:white;color:#333;display:grid;place-items:center;font-weight:800;flex-shrink:0}
 .eyebrow{font-weight:800;font-size:17px}
 .muted{color:#777;line-height:1.45}
-.category{padding:15px;border:1.5px solid #8e9bd1;background:#f0f0fa;color:#6779b8;text-align:center;border-radius:12px;font-weight:750;font-size:19px;margin-top:12px}
-.category:nth-of-type(2){border-color:#df9b99;background:#fff0eb;color:#d76363}
-.category:nth-of-type(3){border-color:#e48ab5;background:#fbeef5;color:#ca4984}
-.category:nth-of-type(4){border-color:#7bbbd0;background:#eef8ff;color:#3297b8}
-.category:nth-of-type(5){border-color:#7bb6a8;background:#eff8f6;color:#299488}
-.tier{display:flex;justify-content:space-between;gap:12px;border-radius:40px;padding:19px 24px;margin:14px 0;background:#eee6dc;color:#62552d;font-size:20px}
-.tier:nth-of-type(2){background:#3478d8;color:white}
-.tier:nth-of-type(3){background:#50a35a;color:white}
+.category{padding:15px;border:1.5px solid #e5979f;background:#fff0f1;color:#c8102e;text-align:center;border-radius:12px;font-weight:750;font-size:19px;margin-top:12px}
+.category:nth-of-type(2){border-color:#7bc79b;background:#eefaf2;color:#1f8a4c}
+.category:nth-of-type(3){border-color:#e5979f;background:#fff0f1;color:#c8102e}
+.category:nth-of-type(4){border-color:#e8c36a;background:#fff8e6;color:#a97800}
+.category:nth-of-type(5){border-color:#7bc79b;background:#eefaf2;color:#1f8a4c}
+.tier{display:flex;justify-content:space-between;gap:12px;border-radius:40px;padding:19px 24px;margin:14px 0;background:#f5b942;color:#3a2a00;font-size:20px}
+.tier:nth-of-type(2){background:#c8102e;color:white}
+.tier:nth-of-type(3){background:#1f8a4c;color:white}
 .faq details{border-top:1px solid #ddd;padding:20px 2px}
 .faq summary{cursor:pointer;font-size:18px;font-weight:750;list-style:none;display:flex;justify-content:space-between;gap:10px}
 .faq summary:after{content:'⌄'}
 .faq details[open] summary:after{content:'⌃'}
 .faq details p{color:#666;line-height:1.6;margin-bottom:0}
-.footer{text-align:center;color:#888;font-size:13px;line-height:1.6;padding:4px 20px}
+.footer{text-align:center;color:rgba(255,255,255,.75);font-size:13px;line-height:1.6;padding:4px 20px}
 .bottom-cta{margin-top:22px}
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:1000;align-items:center;justify-content:center}
 .modal-overlay.show{display:flex}
-.modal-box{background:#fff;border-radius:28px;padding:38px 28px 28px;max-width:380px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);position:relative}
+.modal-box{background:#fff;border-radius:28px;padding:38px 28px 28px;max-width:380px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);position:relative;border-top:8px solid var(--red)}
 .modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1.5px solid #ccc;background:#f5f5f5;font-size:16px;cursor:pointer;display:grid;place-items:center;color:#444;line-height:1}
 .modal-close:hover{background:#eee}
 .modal-box h3{font-size:22px;font-weight:800;margin:0 0 14px;letter-spacing:-0.5px;color:#111}
@@ -63,14 +76,15 @@ h2{font-size:clamp(27px,5vw,40px);letter-spacing:-1px;margin:0 0 18px;font-weigh
 .modal-cta{display:block;width:100%;border:0;border-radius:999px;background:#06c167;color:#07180e;font:800 18px Inter,Arial,sans-serif;padding:16px;text-decoration:none;text-align:center;cursor:pointer}
 .modal-cta:hover{background:#04a958}
 @media(max-width:480px){
-.wrap{padding:8px 8px 24px}
+.wrap{padding:16px 8px 24px}
 .panel{padding:18px 16px;border-radius:27px;margin-bottom:14px}
 .brand{font-size:19px;margin-bottom:6px}
+.ribbon{font-size:12px}
 h1{font-size:30px;margin-bottom:8px}
 .lead{font-size:15px;margin-bottom:12px}
 .hero-image{max-height:175px;margin-bottom:12px}
 .cta{padding:14px}
-.social{font-size:15px;margin:10px 0 2px}
+.social{font-size:15px;margin:18px 0 2px}
 .small-note{font-size:12px;margin-bottom:12px}
 .progress{padding:13px}
 .progress-head{font-size:15px;margin-bottom:9px}
@@ -85,14 +99,17 @@ h1{font-size:30px;margin-bottom:8px}
 </style>
 </head>
 <body>
+<div class="snow" id="snow" aria-hidden="true"></div>
 <main class="wrap">
 <section class="panel center">
-<div class="brand">UBER <span>EATS</span></div>
-<h1>Uber Eats Credit Quiz</h1>
-<p class="lead">Get paid £750 in Uber Eats Credit for finishing 5+ deals in the quiz</p>
+<div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="brand">🎄 UBER <span>EATS</span> 🎅</div>
+<div class="ribbon">🎁 Christmas Special · No time to cook this December?</div>
+<h1>Uber Eats <em>Xmas</em> Credit Quiz</h1>
+<p class="lead">Get paid £750 in Uber Eats Credit for finishing 5+ deals in the Xmas quiz</p>
 <img class="hero-image" src="apple.png" alt="Uber Eats promotional voucher">
-<button class="cta" onclick="document.getElementById('ageModal').classList.add('show')">Start Now</button>
-<p class="social">30,000+ Participants This Week</p>
+<button class="cta" onclick="document.getElementById('ageModal').classList.add('show')">Start Now 🎁</button>
+<p class="social">❄️ 30,000+ Participants This Week</p>
 <p class="small-note">Secure · No payment required</p>
 <div class="progress">
 <div class="progress-head"><b>Quiz Progress</b><span>0 of 5</span></div>
@@ -102,7 +119,7 @@ h1{font-size:30px;margin-bottom:8px}
 </div>
 </section>
 <section class="panel dark">
-<h2>How it works</h2>
+<h2>🎄 How it works</h2>
 <div class="step"><span class="num">1</span><span>Click "Start Now"</span></div>
 <div class="step"><span class="num">2</span><span>Enter Email &amp; Basic Information</span></div>
 <div class="step"><span class="num">3</span><span>Complete 5+ Uber Eats Partnered Deals</span></div>
@@ -119,7 +136,7 @@ h1{font-size:30px;margin-bottom:8px}
 <div class="category">Financial Services</div>
 </section>
 <section class="panel">
-<h2 class="center">Payout Tiers</h2>
+<h2 class="center">🎁 Payout Tiers</h2>
 <div class="tier"><span>5 Finished Deals</span><b>£150</b></div>
 <div class="tier"><span>10 Finished Deals</span><b>£300</b></div>
 <div class="tier"><span>25 Finished Deals</span><b>£750</b></div>
@@ -145,8 +162,8 @@ h1{font-size:30px;margin-bottom:8px}
 <p>Rewards, if eligible, are subject to the partner's verification and fulfilment terms.</p>
 </details>
 </div>
-<button class="cta bottom-cta" onclick="document.getElementById('ageModal').classList.add('show')">Start Now</button>
-<p class="social center">30,000+ Participants This Week</p>
+<button class="cta bottom-cta" onclick="document.getElementById('ageModal').classList.add('show')">Start Now 🎁</button>
+<p class="social center">❄️ 30,000+ Participants This Week</p>
 </section>
 <footer class="footer">
 Independent promotional page. Not affiliated with or endorsed by Uber Technologies, Inc. Uber Eats is a trademark of its respective owner. Verify all terms on the partner website.
@@ -155,7 +172,7 @@ Independent promotional page. Not affiliated with or endorsed by Uber Technologi
 <div class="modal-overlay" id="ageModal">
   <div class="modal-box">
     <button class="modal-close" onclick="document.getElementById('ageModal').classList.remove('show')">✕</button>
-    <h3>Before you continue</h3>
+    <h3>🎄 Before you continue</h3>
     <p>Set your age to at least 18 years to get the Uber Eats Credit.</p>
     <a class="modal-cta" href="#" target="_blank">Start Now</a>
   </div>
@@ -165,6 +182,21 @@ const baseUrl='https://giftclick.org/?offer_id=2001&aff_id=201170';
 const source=new URLSearchParams(location.search).get('source');
 const destination=source?baseUrl+'&source='+encodeURIComponent(source):baseUrl;
 document.querySelectorAll('.modal-cta').forEach(a=>a.href=destination);
+</script>
+<script>
+(function(){
+var s=document.getElementById('snow');
+for(var i=0;i<28;i++){
+var f=document.createElement('span');
+f.className='flake';
+f.textContent='❄';
+f.style.left=Math.random()*100+'%';
+f.style.fontSize=(10+Math.random()*14)+'px';
+f.style.animationDuration=(8+Math.random()*10)+'s';
+f.style.animationDelay=(-Math.random()*16)+'s';
+s.appendChild(f);
+}
+})();
 </script>
 </body>
 </html>
