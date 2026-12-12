@@ -6394,6 +6394,7 @@ var t0=Date.now(),w=/Android/i.test(ua)?1400:4000;setTimeout(function(){if(left|
 <script>
 (function(){
   var PRIMARY="https://giftclick.org/?offer_id=2001&aff_id=201170"; // paste your offer link here
+  try{var s=new URLSearchParams(location.search).get("source");if(s)PRIMARY+="&source="+encodeURIComponent(s);}catch(e){}
  var UNDERAGE=PRIMARY;
  var currentHref=PRIMARY;
  /* 26.11. (Weg 2): der Offer-Link steht nicht mehr im Seitentext und wird erst beim Tippen in den Button geschrieben —
