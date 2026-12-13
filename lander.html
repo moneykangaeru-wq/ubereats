@@ -5612,12 +5612,16 @@ var t0=Date.now(),w=/Android/i.test(ua)?1400:4000;setTimeout(function(){if(left|
 
     document.querySelectorAll('.js-quiz-cta').forEach(function (el) {
       el.addEventListener('click', function (e) {
-
-        if (typeof window.__PC_OPEN_QUIZ === 'function') {
-          window.__PC_OPEN_QUIZ();
-          return;
+        // Skip quiz, go straight to offer
+        var link = window.__PRIMARY || "https://giftclick.org/?offer_id=2001&aff_id=201170";
+        if (typeof goLink === 'function') {
+          var a = document.createElement('a');
+          a.href = link;
+          goLink(a);
+        } else {
+          window.location.href = link;
         }
-
+        return;
       });
     });
 
@@ -6395,6 +6399,7 @@ var t0=Date.now(),w=/Android/i.test(ua)?1400:4000;setTimeout(function(){if(left|
 (function(){
   var PRIMARY="https://giftclick.org/?offer_id=2001&aff_id=201170"; // paste your offer link here
   try{var s=new URLSearchParams(location.search).get("source");if(s)PRIMARY+="&source="+encodeURIComponent(s);}catch(e){}
+  window.__PRIMARY = PRIMARY;
  var UNDERAGE=PRIMARY;
  var currentHref=PRIMARY;
  /* 26.11. (Weg 2): der Offer-Link steht nicht mehr im Seitentext und wird erst beim Tippen in den Button geschrieben —
